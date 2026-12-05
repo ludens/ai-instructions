@@ -8,37 +8,23 @@
 
 ```
 AGENTS.md                      이 repo 작업용 메타 지침 (배포 대상 아님)
-README.md                      구조·배포표
+README.md                      구조·배포 요약
 instructions/
   core.md                      모든 도구 공통 규칙
   hermes-user.md               Hermes 사용자 선호 (한국어, caveman)
-.agents/skills/sync-ai-instruction/SKILL.md   배포 판단 규칙 (매핑·보존은 이 문서)
+.agents/skills/sync-ai-instruction/SKILL.md   배포표·보존 목록·절차 (단일 소스)
 ```
-
-## 배포표
-
-| 원본 | 도구 | 배포 경로 |
-|------|------|-----------|
-| `core.md` | pi | `~/.pi/agent/AGENTS.md` |
-| `core.md` | opencode | `~/.config/opencode/AGENTS.md` |
-| `core.md` | Hermes | `~/.hermes/SOUL.md` |
-| `core.md` | Claude Code | `~/.claude/CLAUDE.md` 또는 `<project>/CLAUDE.md` |
-| `hermes-user.md` | Hermes | `~/.hermes/memories/USER.md` |
-
-모든 도구가 델타 없이 `core.md`를 쓴다. `hermes-user.md`만 단독으로 `USER.md`에 배포한다.
 
 ## 배포
 
-배포본은 원본을 합친 결과다. `core.md`와 해당 델타를 이어 붙여 대상에 반영한다.
+배포표·보존 대상·절차는 `.agents/skills/sync-ai-instruction/SKILL.md`가 단일 소스다. 사람용 요약:
 
-symlink를 쓰지 않는다. 대상마다 도구 전용 블록이 있고, 보존해야 하기 때문이다.
+- `core.md`를 pi·opencode·Hermes·Claude Code 지침 파일에 반영한다.
+- `hermes-user.md`는 Hermes `~/.hermes/memories/USER.md`에만 단독 배포한다.
+- 대상의 도구 전용 블록은 바이트 그대로 보존한다.
+- 삭제·충돌은 사용자 승인 후에만 처리한다. 통째 덮어쓰기 금지.
 
-1. 대상 파일과 합친 내용을 `diff`한다.
-2. 다른 부분을 반영한다. 대상에만 있는 도구 전용 블록은 보존한다.
-3. 반영 후 `diff` 출력을 인용해 확인한다.
-
-통째 덮어쓰기 금지. 보존 대상은 `AGENTS.md`의 "배포 시 보존" 절 참조.
-기존 내용 삭제나 문구 재작성은 사용자 승인 후에만 한다.
+repo가 없으면 스킬에 적힌 GitHub raw URL로 원본을 받는다.
 
 ## 규칙
 

@@ -7,12 +7,8 @@
 - 공통 규칙은 `instructions/core.md`만 고친다. 도구별 차이는 `instructions/<tool>.md` 델타에 둔다.
 - 같은 규칙을 두 파일에 복사하지 않는다. 중복이 보이면 core로 올린다.
 - 이 파일은 이 repo에서 작업하는 에이전트용이다. 배포 대상이 아니다.
-- 배포표는 `README.md`가 유일한 소스다. 배포는 `.agents/skills/sync-ai-instruction` 스킬을 따른다.
-
-## 배포 시 보존
-
-- `~/.config/opencode/AGENTS.md`의 `<!-- caveman-begin -->` 블록
-- `~/.pi/agent/AGENTS.md`의 모델 문구
+- 배포표·보존 목록·절차는 `.agents/skills/sync-ai-instruction/SKILL.md`가 단일 소스다. 배포는 이 스킬을 따른다.
+- 스킬과 이 문서·`README.md`에 같은 배포 규칙을 복사하지 않는다.
 
 ## 검증
 

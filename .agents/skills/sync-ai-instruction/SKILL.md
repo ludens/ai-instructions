@@ -5,7 +5,39 @@ description: Use when deploying or syncing source instructions (instructions/cor
 
 # Instruction Sync
 
-원본을 각 도구 지침 파일에 반영한다. 매핑·보존 대상·금지 사항은 repo `README.md`의 "배포" 절과 `AGENTS.md`의 "배포 시 보존" 절이 소스다. 여기서는 판단 지점만 다룬다.
+원본을 각 도구 지침 파일에 반영한다. 이 파일이 배포표·보존 목록·절차의 단일 소스다. repo 클론 없이도 아래 정보만으로 배포할 수 있다.
+
+## 배포표
+
+| 원본 | 도구 | 배포 경로 |
+|------|------|-----------|
+| `core.md` | pi | `~/.pi/agent/AGENTS.md` |
+| `core.md` | opencode | `~/.config/opencode/AGENTS.md` |
+| `core.md` | Hermes | `~/.hermes/SOUL.md` |
+| `core.md` | Claude Code | `~/.claude/CLAUDE.md` 또는 `<project>/CLAUDE.md` |
+| `hermes-user.md` | Hermes | `~/.hermes/memories/USER.md` |
+
+모든 도구가 델타 없이 `core.md`를 쓴다. `hermes-user.md`만 단독으로 `USER.md`에 배포한다.
+
+## 보존 대상
+
+대상에 이미 있는 아래 블록은 바이트 그대로 보존한다. 삭제·재작성·정규화 금지.
+
+| 경로 | 보존 |
+|------|------|
+| `~/.config/opencode/AGENTS.md` | `<!-- caveman-begin -->`부터 `<!-- caveman-end -->`까지 |
+| `~/.pi/agent/AGENTS.md` | 모델 문구 |
+
+## 원본 확보
+
+repo가 있으면 `instructions/`를 읽는다. 없으면 GitHub raw에서 받는다 (repo public).
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ludens/ai-instructions/main/instructions/core.md -o /tmp/core.md
+curl -fsSL https://raw.githubusercontent.com/ludens/ai-instructions/main/instructions/hermes-user.md -o /tmp/hermes-user.md
+```
+
+받은 파일이 `# ` 제목으로 시작하는지 확인한다. 실패하면 배포하지 않고 보고한다.
 
 ## 원칙
 
@@ -20,7 +52,10 @@ description: Use when deploying or syncing source instructions (instructions/cor
 배포표의 경로를 존재 여부만 확인한다. 내용은 아직 읽지 않는다.
 
 ```sh
-for p in <표의 경로들>; do [ -e "$p" ] && echo "installed: $p" || echo "absent: $p"; done
+for p in ~/.pi/agent/AGENTS.md ~/.config/opencode/AGENTS.md ~/.hermes/SOUL.md ~/.claude/CLAUDE.md ~/.hermes/memories/USER.md; do
+  [ -e "$p" ] && echo "installed: $p" || echo "absent: $p"
+done
+[ -e CLAUDE.md ] && echo "installed: ./CLAUDE.md"
 ```
 
 설치 여부를 표로 보고하고, 사용자가 고른 도구만 배포한다. 추천 기본값은 "설치된 것 전부". 선택 전에는 어떤 파일도 쓰지 않는다. 선택되지 않은 도구는 `skipped: <tool> (not selected)`로 보고한다.
@@ -76,3 +111,4 @@ preserved:<path> (tool-specific blocks untouched)
 - 대상에만 있는 내용을 조용히 삭제.
 - 델타를 따로 배포 (공통 규칙 누락).
 - 중복을 없애려고 기존 스킬 파일을 고치기.
+- 통째 덮어쓰기.

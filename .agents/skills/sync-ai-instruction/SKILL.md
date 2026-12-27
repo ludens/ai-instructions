@@ -1,6 +1,6 @@
 ---
 name: sync-ai-instruction
-description: Use when deploying or syncing source instructions (instructions/core.md and tool deltas) to global instruction files for pi, opencode, Claude Code, or Hermes, or when asked to update, merge, or distribute global agent rules.
+description: Use when deploying or syncing source instructions (instructions/core.md and tool deltas) to global instruction files for pi, opencode, Codex, Claude Code, or Hermes, or when asked to update, merge, or distribute global agent rules.
 ---
 
 # Instruction Sync
@@ -14,6 +14,7 @@ description: Use when deploying or syncing source instructions (instructions/cor
 | `core.md` | pi | `~/.pi/agent/AGENTS.md` |
 | `core.md` | opencode | `~/.config/opencode/AGENTS.md` |
 | `core.md` | Hermes | `~/.hermes/SOUL.md` |
+| `core.md` | Codex | `~/.codex/AGENTS.md` |
 | `core.md` | Claude Code | `~/.claude/CLAUDE.md` 또는 `<project>/CLAUDE.md` |
 | `hermes-user.md` | Hermes | `~/.hermes/memories/USER.md` |
 
@@ -52,7 +53,7 @@ curl -fsSL https://raw.githubusercontent.com/ludens/ai-instructions/main/instruc
 배포표의 경로를 존재 여부만 확인한다. 내용은 아직 읽지 않는다.
 
 ```sh
-for p in ~/.pi/agent/AGENTS.md ~/.config/opencode/AGENTS.md ~/.hermes/SOUL.md ~/.claude/CLAUDE.md ~/.hermes/memories/USER.md; do
+for p in ~/.pi/agent/AGENTS.md ~/.config/opencode/AGENTS.md ~/.hermes/SOUL.md ~/.codex/AGENTS.md ~/.claude/CLAUDE.md ~/.hermes/memories/USER.md; do
   [ -e "$p" ] && echo "installed: $p" || echo "absent: $p"
 done
 [ -e CLAUDE.md ] && echo "installed: ./CLAUDE.md"
